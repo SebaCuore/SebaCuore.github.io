@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "@fontsource-variable/recursive/full.css";
+
+/* Tokens de docs/diseno.md. Claro por defecto; oscuro por elección o por sistema. */
+:root {
+  color-scheme: light;
+  --fondo: #fbfbfe;
+  --superficie: #ffffff;
+  --texto: #1f1a33;
+  --texto-suave: #4a4460;
+  --investigacion: #ffc83d;
+  --proyecto: #ff5c8a;
+  --turquesa: #00a3a1;
+  --enlace: #00706e;
+  --sobre-color: #1f1a33;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #1b1730;
+  --superficie: #251f40;
+  --texto: #f1eefa;
+  --texto-suave: #bdb6d6;
+  --enlace: #2ed3cf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --fondo: #1b1730;
+    --superficie: #251f40;
+    --texto: #f1eefa;
+    --texto-suave: #bdb6d6;
+    --enlace: #2ed3cf;
+  }
+}
+
+@theme inline {
+  --font-sans: "Recursive Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Recursive Variable", ui-monospace, monospace;
+
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-investigacion: var(--investigacion);
+  --color-proyecto: var(--proyecto);
+  --color-turquesa: var(--turquesa);
+  --color-enlace: var(--enlace);
+  --color-sobre-color: var(--sobre-color);
+
+  /* Escala 1.25 sobre 18 px */
+  --text-sm: 0.8rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-4xl: 3.052rem;
+
+  --radius-tarjeta: 18px;
+  --radius-nodo: 10px;
+}
+
+@layer base {
+  html {
+    font-size: 112.5%; /* 18 px */
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--font-sans);
+    font-variation-settings: "CASL" 0, "MONO" 0;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 800;
+    font-variation-settings: "CASL" 1, "MONO" 0;
+    line-height: 1.1;
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+    font-variation-settings: "CASL" 0, "MONO" 1;
+  }
+
+  a {
+    color: var(--enlace);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--enlace);
+    outline-offset: 3px;
+  }
+}
