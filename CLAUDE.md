@@ -48,7 +48,7 @@ Los datos personales se cambian en `src/data/perfil.ts`. Para agregar contenido 
 ## Reglas
 
 - **No inventar** proyectos, métricas, tecnologías, resultados ni experiencia. Si falta un dato, preguntale a Seba o dejalo vacío, y anotalo en `_local/falta-completar.md`. Nada de lorem ipsum. Si redactás un texto que no salió de él, como una frase o una traducción, avisale para que lo revise.
-- **Privacidad:** el repo es público. Nada de `_local/`, nada de trabajo de otros miembros de GIICOS sin permiso, ni datos personales que Seba no haya autorizado (hoy: GitHub, y email y LinkedIn cuando los pase).
+- **Privacidad:** el repo es público. Nada de `_local/`, nada de trabajo de otros miembros de GIICOS sin permiso, ni datos personales que Seba no haya autorizado (hoy: GitHub y LinkedIn; el email **no** se publica, por decisión de Seba).
 - **Diseño:** respetá `docs/diseno.md`. Colores vivos solo como relleno, con texto en berenjena encima. Nada de degradés, sombras difusas ni etiquetas en mayúsculas.
 - **Accesibilidad:** contraste AA en los dos temas, foco visible, navegación por teclado, `alt` en imágenes y `prefers-reduced-motion` respetado.
 - **Git:** un commit por cambio, con mensaje en español. **No hagas push sin que Seba lo pida.**

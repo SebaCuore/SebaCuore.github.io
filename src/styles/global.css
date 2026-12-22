@@ -357,6 +357,7 @@
     padding: 2.5rem 2rem;
   }
   .email {
+    overflow-wrap: anywhere; /* el email es largo: en celular corta en vez de desbordar */
     color: var(--sobre-color);
     font-size: var(--text-xl);
     font-weight: 700;

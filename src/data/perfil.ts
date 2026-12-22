@@ -36,10 +36,10 @@ export const perfil = {
     { es: 'Agentes y LLMs', en: 'Agents and LLMs' },
   ] satisfies Texto[],
   contacto: {
-    email: '', // pendiente: Seba lo pasa
+    email: '', // Seba decidió no publicar el email (spam)
     links: [
       { texto: 'GitHub', url: 'https://github.com/SebaCuore' },
-      { texto: 'LinkedIn', url: '' }, // pendiente: Seba lo pasa
+      { texto: 'LinkedIn', url: 'https://www.linkedin.com/in/sebastiancastillojuriol' },
     ],
   },
   formacion: [
