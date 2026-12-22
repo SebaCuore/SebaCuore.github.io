@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" fill="#1F1A33">
+<rect x="10" y="10" width="300" height="300" rx="18" fill="#FFC83D" stroke="#1F1A33" stroke-width="3"/>
+<text x="30" y="46" font-size="20" font-weight="700">ColorAgent</text>
+<text x="30" y="72" font-size="13">behave(): percibir, decidir, actuar</text>
+<text x="30" y="104" font-size="13" font-weight="700">sensores</text>
+<rect x="30" y="114" width="170" height="30" rx="15" fill="#FFFFFF" stroke="#1F1A33" stroke-width="2"/><text x="115.0" y="134" text-anchor="middle" font-size="14">LocationSensor</text>
+<rect x="30" y="152" width="170" height="30" rx="15" fill="#FFFFFF" stroke="#1F1A33" stroke-width="2"/><text x="115.0" y="172" text-anchor="middle" font-size="14">BoardSensor</text>
+<rect x="30" y="190" width="170" height="30" rx="15" fill="#FFFFFF" stroke="#1F1A33" stroke-width="2"/><text x="115.0" y="210" text-anchor="middle" font-size="14">StatusSensor</text>
+<text x="30" y="246" font-size="13" font-weight="700">actuador</text>
+<rect x="30" y="256" width="170" height="30" rx="15" fill="#FFFFFF" stroke="#1F1A33" stroke-width="2"/><text x="115.0" y="276" text-anchor="middle" font-size="14">MoverActuator</text>
+<rect x="450" y="10" width="300" height="300" rx="18" fill="#FF5C8A" stroke="#1F1A33" stroke-width="3"/>
+<text x="470" y="46" font-size="17" font-weight="700">ColorWorldEnvironment</text>
+<text x="470" y="72" font-size="13">estado del tablero</text>
+<text x="470" y="92" font-size="13">reglas, turnos y colisiones</text>
+<rect x="470" y="152" width="170" height="30" rx="15" fill="#FFFFFF" stroke="#1F1A33" stroke-width="2"/><text x="555.0" y="172" text-anchor="middle" font-size="14">get_property()</text>
+<rect x="470" y="256" width="170" height="30" rx="15" fill="#FFFFFF" stroke="#1F1A33" stroke-width="2"/><text x="555.0" y="276" text-anchor="middle" font-size="14">take_action()</text>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F1A33"/></marker></defs>
+<path d="M200 167 C 320 167, 350 167, 466 167" fill="none" stroke="#1F1A33" stroke-width="2.5" marker-end="url(#f)" marker-start="url(#f)"/>
+<text x="333" y="157" text-anchor="middle" font-size="13">consulta</text>
+<path d="M200 271 C 320 271, 350 271, 466 271" fill="none" stroke="#1F1A33" stroke-width="2.5" marker-end="url(#f)"/>
+<text x="333" y="261" text-anchor="middle" font-size="13">move + dirección</text>
+<path d="M600 310 C 600 360, 520 375, 472 375" fill="none" stroke="#1F1A33" stroke-width="2.5" marker-end="url(#f)"/>
+<text x="610" y="356" font-size="13">foto del tablero</text>
+<rect x="250" y="350" width="220" height="50" rx="25" fill="#00A3A1" stroke="#1F1A33" stroke-width="3"/>
+<text x="360" y="381" text-anchor="middle" font-size="15" font-weight="700">renderer (consola)</text>
+</svg>

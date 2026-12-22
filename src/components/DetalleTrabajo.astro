@@ -22,15 +22,19 @@ const { Content } = await render(trabajo);
       <h1 class="titulo-detalle mt-3">{data.titulo}</h1>
       <p class="mt-5 max-w-[60ch] text-lg">{data.resumen}</p>
       {
-        data.portada && (
-          <Image
-            src={data.portada}
-            alt={data.portadaAlt ?? ''}
-            widths={[480, 800, 1120]}
-            sizes="(min-width: 1120px) 1120px, 100vw"
-            class="portada-detalle mt-8"
-          />
-        )
+        data.portada &&
+          (data.portada.format === 'svg' ? (
+            // Los SVG se escalan solos: no hace falta generar varios tamaños
+            <Image src={data.portada} alt={data.portadaAlt ?? ''} class="portada-detalle portada-vectorial mt-8" />
+          ) : (
+            <Image
+              src={data.portada}
+              alt={data.portadaAlt ?? ''}
+              widths={[480, 800, 1120]}
+              sizes="(min-width: 1120px) 1120px, 100vw"
+              class="portada-detalle mt-8"
+            />
+          ))
       }
     </div>
     <svg class="onda" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">

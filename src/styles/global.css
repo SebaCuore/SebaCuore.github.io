@@ -395,6 +395,10 @@
     border: 2.5px solid var(--sobre-color);
     border-radius: var(--radius-tarjeta);
   }
+  .portada-vectorial {
+    max-width: 720px;
+    border: none;
+  }
 
   .ficha {
     align-self: start;
