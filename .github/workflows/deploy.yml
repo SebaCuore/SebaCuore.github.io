@@ -1,0 +1,39 @@
+# Publica el sitio en GitHub Pages en cada push a main.
+# Versiones verificadas contra https://docs.astro.build/en/guides/deploy/github/ (2026-12-22).
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite publicarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos pushes seguidos, el segundo espera al primero en vez de pisarlo
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Traer el repositorio
+        uses: actions/checkout@v7
+      - name: Instalar, compilar y subir el sitio
+        uses: withastro/action@v6
+        # Detecta npm por package-lock.json y corre `npm run build` (astro check + astro build)
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
