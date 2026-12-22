@@ -92,3 +92,284 @@
     outline-offset: 3px;
   }
 }
+
+@layer base {
+  [hidden] {
+    display: none !important;
+  }
+
+  html {
+    scroll-padding-top: 6rem; /* la navegación fija no tapa el título de la sección */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .contenedor {
+    margin-inline: auto;
+    max-width: 1120px;
+    padding-inline: 1.25rem;
+  }
+
+  .seccion {
+    padding-top: 5rem;
+  }
+
+  .titulo-seccion {
+    font-size: var(--text-3xl);
+  }
+
+  .nombre-hero {
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    letter-spacing: -0.01em;
+  }
+
+  .nombre-marca {
+    font-weight: 800;
+    font-variation-settings: "CASL" 1, "MONO" 0;
+  }
+
+  .saltar {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    background: var(--superficie);
+    border: 2.5px solid var(--texto);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+  }
+  .saltar:focus {
+    top: 1rem;
+  }
+
+  .enlace-nav {
+    color: var(--texto);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+  }
+  .enlace-nav:hover {
+    border-bottom-color: var(--turquesa);
+  }
+
+  /* Botones en píldora: tema, idioma, filtro, links del hero */
+  .selector-tema,
+  .filtro {
+    display: inline-flex;
+    border: 2.5px solid var(--texto);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .selector-tema button,
+  .filtro button {
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+  }
+  .filtro button {
+    padding: 0.3rem 0.75rem;
+    font-size: var(--text-sm);
+  }
+  @media (min-width: 40rem) {
+    .filtro button {
+      padding: 0.35rem 1rem;
+      font-size: var(--text-base);
+    }
+  }
+  .selector-tema button:hover,
+  .filtro button:hover {
+    background: color-mix(in srgb, var(--turquesa) 25%, transparent);
+  }
+  .selector-tema button[aria-pressed="true"],
+  .filtro button[aria-pressed="true"] {
+    background: var(--texto);
+    color: var(--fondo);
+  }
+
+  .boton-idioma,
+  .boton {
+    display: inline-block;
+    border: 2.5px solid var(--texto);
+    border-radius: 999px;
+    padding: 0.35rem 1.1rem;
+    font-weight: 600;
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .boton-idioma {
+    padding: 0.2rem 0.8rem;
+    font-size: var(--text-sm);
+  }
+  .boton:hover,
+  .boton-idioma:hover {
+    background: var(--texto);
+    color: var(--fondo);
+  }
+  .boton-claro {
+    background: #ffffff;
+    border-color: var(--sobre-color);
+    color: var(--sobre-color);
+  }
+  .boton-claro:hover {
+    background: var(--sobre-color);
+    color: #ffffff;
+  }
+
+  .pastilla {
+    border: 2px solid var(--texto);
+    border-radius: 999px;
+    padding: 0.2rem 0.85rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  /* Tarjetas: derechas en reposo, se inclinan un poco al pasar el cursor o con foco */
+  .grilla-trabajos {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  }
+
+  .tarjeta {
+    position: relative;
+    height: 100%;
+    border: 2.5px solid var(--sobre-color);
+    border-radius: var(--radius-tarjeta);
+    padding: 1.5rem;
+    color: var(--sobre-color);
+    transition: transform 180ms ease-out;
+  }
+  .tarjeta-investigacion {
+    background: var(--investigacion);
+  }
+  .tarjeta-proyecto {
+    background: var(--proyecto);
+  }
+  .tarjeta:hover,
+  .tarjeta:focus-within {
+    transform: rotate(-0.8deg) translateY(-2px);
+  }
+  .grilla-trabajos > li:nth-child(even) .tarjeta:hover,
+  .grilla-trabajos > li:nth-child(even) .tarjeta:focus-within {
+    transform: rotate(0.8deg) translateY(-2px);
+  }
+  .tarjeta-destacada .resumen {
+    font-size: var(--text-lg);
+    max-width: 55ch;
+  }
+
+  /* Toda la tarjeta es clickeable a través del título */
+  .enlace-tarjeta {
+    color: inherit;
+    text-decoration: none;
+  }
+  .enlace-tarjeta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-tarjeta);
+  }
+  .enlace-tarjeta:focus-visible {
+    outline: none;
+  }
+  .enlace-tarjeta:focus-visible::after {
+    outline: 3px solid var(--enlace);
+    outline-offset: 4px;
+  }
+  .tarjeta:hover .enlace-tarjeta {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .etiqueta-tec {
+    background: #ffffff;
+    border: 1.5px solid var(--sobre-color);
+    border-radius: 999px;
+    padding: 0.1rem 0.65rem;
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    font-variation-settings: "CASL" 0, "MONO" 1;
+  }
+
+  .enlace-sobre-color {
+    color: var(--sobre-color);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  /* Formación: línea de tiempo con nodos */
+  .linea-tiempo {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    padding-left: 2rem;
+  }
+  .linea-tiempo::before {
+    content: "";
+    position: absolute;
+    left: 0.55rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    border-left: 3px solid var(--texto);
+    border-radius: 3px;
+  }
+  .linea-tiempo > li {
+    position: relative;
+  }
+  .linea-tiempo > li::before {
+    content: "";
+    position: absolute;
+    left: -2rem;
+    top: 0.3rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    border: 2.5px solid var(--sobre-color);
+    background: var(--investigacion);
+  }
+
+  .caja-contacto {
+    background: var(--turquesa);
+    color: var(--sobre-color);
+    border: 2.5px solid var(--sobre-color);
+    border-radius: 28px 28px 28px 8px;
+    padding: 2.5rem 2rem;
+  }
+  .email {
+    color: var(--sobre-color);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    transition: none;
+  }
+  .tarjeta:hover,
+  .tarjeta:focus-within,
+  .grilla-trabajos > li:nth-child(even) .tarjeta:hover,
+  .grilla-trabajos > li:nth-child(even) .tarjeta:focus-within {
+    transform: none;
+    border-color: var(--enlace);
+  }
+}

@@ -1,0 +1,21 @@
+---
+import type { Idioma } from '../lib/trabajos';
+import { ui } from '../i18n/ui';
+import { perfil } from '../data/perfil';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const t = ui[Astro.props.idioma];
+---
+
+<footer class="mt-24 border-t-[2.5px] border-texto">
+  <div class="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-4 px-5 py-8 text-sm text-texto-suave">
+    <p>{perfil.nombre}, {perfil.ubicacion[Astro.props.idioma]}</p>
+    <p>
+      {t.pie}{' '}
+      <a href="https://github.com/SebaCuore/SebaCuore.github.io">{t.codigoSitio}</a>
+    </p>
+  </div>
+</footer>

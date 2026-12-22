@@ -13,6 +13,11 @@ export const perfil = {
     es: 'Concepción del Uruguay, Entre Ríos, Argentina',
     en: 'Concepción del Uruguay, Entre Ríos, Argentina',
   } satisfies Texto,
+  // Frase del hero. Propuesta por Claude a partir de la bio: Seba la revisa.
+  frase: {
+    es: 'Investigo agentes inteligentes y construyo sistemas del lado del backend.',
+    en: 'I research intelligent agents and build systems on the backend side.',
+  } satisfies Texto,
   foto: '', // más adelante: ruta a una imagen en src/assets
   bio: [
     {

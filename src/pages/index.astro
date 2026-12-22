@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import { perfil } from '../data/perfil';
 ---
 
-<Base titulo="Sebastián Castillo" descripcion="Portfolio de Sebastián Castillo, en construcción.">
-  <main class="mx-auto max-w-[1120px] px-6 py-16">
-    <h1 class="text-4xl">Sebastián Castillo</h1>
-    <p class="mt-4 text-texto-suave">Sitio en construcción.</p>
-  </main>
+<Base
+  titulo={`${perfil.nombre}: ${perfil.rol.es}`}
+  descripcion={`${perfil.frase.es} Investigaciones y proyectos.`}
+  idioma="es"
+  alternativa="/en/"
+>
+  <Portada idioma="es" />
 </Base>

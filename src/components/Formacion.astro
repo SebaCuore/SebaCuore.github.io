@@ -1,0 +1,46 @@
+---
+import type { Idioma } from '../lib/trabajos';
+import { perfil } from '../data/perfil';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = ui[idioma];
+---
+
+<section id="formacion" aria-labelledby="titulo-formacion" class="contenedor seccion">
+  <h2 id="titulo-formacion" class="titulo-seccion">{t.formacionTitulo}</h2>
+  <div class="mt-8 grid gap-12 md:grid-cols-2">
+    <ol class="linea-tiempo">
+      {
+        perfil.formacion.map((f) => (
+          <li>
+            {f.periodo[idioma] && <p class="text-sm font-semibold text-texto-suave">{f.periodo[idioma]}</p>}
+            <h3 class="text-lg">{f.titulo[idioma]}</h3>
+            {f.lugar && <p>{f.lugar}</p>}
+            {f.nota[idioma] && <p class="text-texto-suave">{f.nota[idioma]}</p>}
+          </li>
+        ))
+      }
+    </ol>
+    <div>
+      <h3 class="text-xl">{t.cursosTitulo}</h3>
+      <ul class="mt-5 space-y-4">
+        {
+          perfil.cursos.map((c) => (
+            <li class="border-l-[2.5px] border-turquesa pl-4">
+              <p class="font-semibold">{c.titulo[idioma]}</p>
+              <p class="text-texto-suave">
+                {c.lugar}
+                {c.nota[idioma] && <span>, {c.nota[idioma].toLowerCase()}</span>}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

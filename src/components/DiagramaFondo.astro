@@ -1,0 +1,85 @@
+---
+// Elemento distintivo (v1): diagrama estático de nodos con nombres reales de los trabajos.
+// En la v2 se le suman mensajes que viajan por las conexiones.
+import type { Idioma } from '../lib/trabajos';
+
+interface Props {
+  idioma: Idioma;
+  class?: string;
+}
+
+const { idioma, class: clase } = Astro.props;
+const n = {
+  es: { entorno: 'entorno', agente: 'agente', render: 'render', indice: 'índice', kafka: 'kafka', api: 'api' },
+  en: { entorno: 'environment', agente: 'agent', render: 'render', indice: 'index', kafka: 'kafka', api: 'api' },
+}[idioma];
+---
+
+<svg class:list={['diagrama', clase]} viewBox="0 0 520 400" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+    <path d="M190 68 C 240 40, 260 92, 300 58" />
+    <path d="M365 86 C 365 120, 395 118, 395 150" />
+    <path d="M115 96 C 115 140, 200 140, 234 140" />
+    <path d="M250 156 C 240 180, 210 196, 180 196" />
+    <path d="M266 140 C 300 170, 240 230, 255 280" />
+    <path d="M330 314 C 352 314, 360 325, 380 325" />
+    <path d="M180 318 C 158 318, 142 334, 120 334" />
+  </g>
+
+  <g class="nodo-investigacion" stroke-width="2.5">
+    <rect x="40" y="40" width="150" height="56" rx="28" />
+    <rect x="300" y="30" width="130" height="56" rx="28" />
+    <rect x="330" y="150" width="130" height="52" rx="10" />
+    <rect x="40" y="170" width="140" height="52" rx="26" />
+  </g>
+  <g class="nodo-proyecto" stroke-width="2.5">
+    <rect x="180" y="280" width="150" height="60" rx="10" />
+    <rect x="380" y="300" width="110" height="50" rx="25" />
+    <rect x="20" y="310" width="100" height="48" rx="24" />
+  </g>
+  <circle class="nodo-union" cx="250" cy="140" r="16" stroke-width="2.5" />
+  <g class="mensaje">
+    <circle cx="246" cy="66" r="5" />
+    <circle cx="268" cy="202" r="5" />
+  </g>
+
+  <g class="etiqueta" text-anchor="middle" dominant-baseline="central">
+    <text x="115" y="68">{n.entorno}</text>
+    <text x="365" y="58">{n.agente}</text>
+    <text x="395" y="176">{n.render}</text>
+    <text x="110" y="196">{n.indice}</text>
+    <text x="255" y="310">{n.kafka}</text>
+    <text x="435" y="325">{n.api}</text>
+    <text x="70" y="334">{n.api}</text>
+  </g>
+</svg>
+
+<style>
+  .diagrama {
+    color: var(--texto);
+    width: 100%;
+    height: auto;
+  }
+  .nodo-investigacion {
+    fill: var(--investigacion);
+    stroke: var(--sobre-color);
+  }
+  .nodo-proyecto {
+    fill: var(--proyecto);
+    stroke: var(--sobre-color);
+  }
+  .nodo-union {
+    fill: var(--turquesa);
+    stroke: var(--sobre-color);
+  }
+  .mensaje {
+    fill: var(--texto);
+  }
+  .etiqueta {
+    fill: var(--sobre-color);
+    font-family: var(--font-mono);
+    font-variation-settings: 'CASL' 0, 'MONO' 1;
+    font-size: 19px;
+    font-weight: 600;
+  }
+</style>

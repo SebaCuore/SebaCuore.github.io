@@ -1,0 +1,35 @@
+---
+import type { Idioma } from '../lib/trabajos';
+import { perfil } from '../data/perfil';
+import DiagramaFondo from './DiagramaFondo.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const links = [
+  ...perfil.contacto.links,
+  { texto: 'Email', url: perfil.contacto.email ? `mailto:${perfil.contacto.email}` : '' },
+].filter((l) => l.url);
+---
+
+<section class="contenedor grid items-center gap-10 pt-14 pb-10 md:grid-cols-[1.05fr_1fr] md:pt-20">
+  <div>
+    <p class="font-semibold text-texto-suave">{perfil.rol[idioma]}</p>
+    <h1 class="nombre-hero mt-3">{perfil.nombre}</h1>
+    <p class="mt-5 max-w-[30ch] text-xl leading-snug">{perfil.frase[idioma]}</p>
+    <ul class="mt-8 flex flex-wrap gap-3">
+      {
+        links.map((l) => (
+          <li>
+            <a class="boton" href={l.url}>
+              {l.texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <DiagramaFondo idioma={idioma} class="mx-auto max-w-[460px] md:max-w-none" />
+</section>

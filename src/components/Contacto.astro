@@ -1,0 +1,41 @@
+---
+import type { Idioma } from '../lib/trabajos';
+import { perfil } from '../data/perfil';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = ui[idioma];
+const email = perfil.contacto.email;
+const links = perfil.contacto.links.filter((l) => l.url);
+---
+
+<section id="contacto" aria-labelledby="titulo-contacto" class="contenedor seccion">
+  <div class="caja-contacto">
+    <h2 id="titulo-contacto" class="titulo-seccion">{t.contactoTitulo}</h2>
+    <p class="mt-4 max-w-[50ch] text-lg">{t.contactoTexto}</p>
+    {
+      email && (
+        <p class="mt-6">
+          <a class="email" href={`mailto:${email}`}>
+            {email}
+          </a>
+        </p>
+      )
+    }
+    <ul class="mt-6 flex flex-wrap gap-3">
+      {
+        links.map((l) => (
+          <li>
+            <a class="boton boton-claro" href={l.url}>
+              {l.texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

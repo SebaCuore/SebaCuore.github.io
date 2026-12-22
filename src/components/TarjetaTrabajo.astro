@@ -1,0 +1,50 @@
+---
+import { linksVisibles, type Trabajo } from '../lib/trabajos';
+import { ui, ruta } from '../i18n/ui';
+
+interface Props {
+  trabajo: Trabajo;
+}
+
+const { trabajo } = Astro.props;
+const { data, idioma, slug } = trabajo;
+const t = ui[idioma];
+const links = linksVisibles(trabajo);
+const idTitulo = `trabajo-${slug}`;
+---
+
+<article
+  class:list={['tarjeta', `tarjeta-${data.tipo}`, { 'tarjeta-destacada': data.destacado }]}
+  aria-labelledby={idTitulo}
+>
+  <p class="text-sm font-semibold">
+    {t.tipos[data.tipo]}, {t.estados[data.estado].toLowerCase()}
+  </p>
+  <h3 id={idTitulo} class="mt-2 text-xl">
+    <a href={ruta(idioma, `/trabajo/${slug}/`)} class="enlace-tarjeta">{data.titulo}</a>
+  </h3>
+  <p class="mt-1 text-sm">{data.contexto}, {data.periodo}</p>
+  <p class="resumen mt-4">{data.resumen}</p>
+  {
+    data.tecnologias.length > 0 && (
+      <ul class="mt-5 flex flex-wrap gap-2" aria-label={t.tecnologias}>
+        {data.tecnologias.map((tec) => (
+          <li class="etiqueta-tec">{tec}</li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    links.length > 0 && (
+      <ul class="relative z-10 mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+        {links.map((l) => (
+          <li>
+            <a href={l.url} class="enlace-sobre-color">
+              {l.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>

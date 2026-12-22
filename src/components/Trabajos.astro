@@ -1,0 +1,80 @@
+---
+import { obtenerTrabajos, type Idioma } from '../lib/trabajos';
+import { ui } from '../i18n/ui';
+import TarjetaTrabajo from './TarjetaTrabajo.astro';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = ui[idioma];
+const trabajos = await obtenerTrabajos(idioma);
+const filtros = [
+  { valor: 'todos', texto: t.filtro.todos },
+  { valor: 'investigacion', texto: t.filtro.investigacion },
+  { valor: 'proyecto', texto: t.filtro.proyecto },
+];
+---
+
+<section id="trabajos" aria-labelledby="titulo-trabajos" class="contenedor seccion">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 id="titulo-trabajos" class="titulo-seccion">{t.trabajosTitulo}</h2>
+    <!-- Sin JavaScript el filtro no se muestra y se ven todos los trabajos -->
+    <div
+      role="group"
+      aria-label={t.filtro.grupo}
+      class="filtro"
+      data-anuncio-uno={t.filtro.uno}
+      data-anuncio-varios={t.filtro.varios}
+      hidden
+    >
+      {
+        filtros.map((f) => (
+          <button type="button" data-filtro={f.valor} aria-pressed={f.valor === 'todos' ? 'true' : 'false'}>
+            {f.texto}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <p class="sr-only" aria-live="polite" data-anuncio></p>
+
+  <ul class="grilla-trabajos mt-8">
+    {
+      trabajos.map((trabajo) => (
+        <li data-tipo={trabajo.data.tipo} class:list={{ 'md:col-span-2': trabajo.data.destacado }}>
+          <TarjetaTrabajo trabajo={trabajo} />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  const filtro = document.querySelector<HTMLElement>('.filtro');
+  const anuncio = document.querySelector<HTMLElement>('[data-anuncio]');
+  const items = document.querySelectorAll<HTMLElement>('.grilla-trabajos > li');
+
+  if (filtro) {
+    filtro.hidden = false;
+    filtro.addEventListener('click', (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filtro]');
+      if (!boton) return;
+      const valor = boton.dataset.filtro;
+      filtro.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+      let visibles = 0;
+      items.forEach((li) => {
+        const mostrar = valor === 'todos' || li.dataset.tipo === valor;
+        li.hidden = !mostrar;
+        if (mostrar) visibles++;
+      });
+      if (anuncio) {
+        anuncio.textContent =
+          visibles === 1
+            ? (filtro.dataset.anuncioUno ?? '')
+            : (filtro.dataset.anuncioVarios ?? '').replace('{n}', String(visibles));
+      }
+    });
+  }
+</script>

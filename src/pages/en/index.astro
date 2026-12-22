@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portada from '../../components/Portada.astro';
+import { perfil } from '../../data/perfil';
+---
+
+<Base
+  titulo={`${perfil.nombre}: ${perfil.rol.en}`}
+  descripcion={`${perfil.frase.en} Research and projects.`}
+  idioma="en"
+  alternativa="/"
+>
+  <Portada idioma="en" />
+</Base>

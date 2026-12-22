@@ -1,0 +1,27 @@
+---
+import type { Idioma } from '../lib/trabajos';
+import { perfil } from '../data/perfil';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = ui[idioma];
+---
+
+<section id="sobre-mi" aria-labelledby="titulo-sobre-mi" class="contenedor seccion">
+  <h2 id="titulo-sobre-mi" class="titulo-seccion">{t.sobreTitulo}</h2>
+  <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,65ch)_1fr]">
+    <div class="space-y-4">
+      {perfil.bio.map((p) => <p>{p[idioma]}</p>)}
+    </div>
+    <div>
+      <h3 class="text-lg">{t.intereses}</h3>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {perfil.intereses.map((i) => <li class="pastilla">{i[idioma]}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

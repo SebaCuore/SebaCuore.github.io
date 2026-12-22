@@ -1,0 +1,92 @@
+---
+import type { Idioma } from '../lib/trabajos';
+import { ui, ruta } from '../i18n/ui';
+import { perfil } from '../data/perfil';
+
+interface Props {
+  idioma: Idioma;
+  urlOtroIdioma: string;
+}
+
+const { idioma, urlOtroIdioma } = Astro.props;
+const t = ui[idioma];
+const secciones = [
+  { id: 'sobre-mi', texto: t.nav.sobre },
+  { id: 'trabajos', texto: t.nav.trabajos },
+  { id: 'formacion', texto: t.nav.formacion },
+  { id: 'contacto', texto: t.nav.contacto },
+];
+const temas = [
+  { valor: 'claro', texto: t.tema.claro },
+  { valor: 'oscuro', texto: t.tema.oscuro },
+  { valor: 'sistema', texto: t.tema.sistema },
+];
+---
+
+<header class="sticky top-0 z-20 border-b-[2.5px] border-texto bg-fondo">
+  <div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
+    <a href={ruta(idioma, '/')} class="nombre-marca mr-auto text-texto no-underline">
+      {perfil.nombre}
+    </a>
+
+    <nav aria-label={t.navEtiqueta} class="order-last w-full sm:order-none sm:w-auto">
+      <ul class="flex gap-4 overflow-x-auto text-sm font-semibold sm:gap-5">
+        {
+          secciones.map((s) => (
+            <li>
+              <a href={`${ruta(idioma, '/')}#${s.id}`} class="enlace-nav">
+                {s.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div role="group" aria-label={t.tema.grupo} class="selector-tema" hidden>
+        {
+          temas.map((tema) => (
+            <button type="button" data-tema-valor={tema.valor} aria-pressed="false">
+              {tema.texto}
+            </button>
+          ))
+        }
+      </div>
+      <a href={urlOtroIdioma} hreflang={t.otroIdioma.lang} lang={t.otroIdioma.lang} class="boton-idioma">
+        {t.otroIdioma.texto}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const raiz = document.documentElement;
+  const grupo = document.querySelector<HTMLElement>('.selector-tema');
+
+  function marcar(valor: string) {
+    grupo?.querySelectorAll<HTMLButtonElement>('button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.temaValor === valor));
+    });
+  }
+
+  function aplicar(valor: string) {
+    if (valor === 'claro' || valor === 'oscuro') {
+      raiz.dataset.tema = valor;
+      localStorage.setItem('tema', valor);
+    } else {
+      delete raiz.dataset.tema;
+      localStorage.removeItem('tema');
+    }
+    marcar(valor);
+  }
+
+  if (grupo) {
+    grupo.hidden = false; // sin JavaScript el selector no se muestra
+    marcar(raiz.dataset.tema ?? 'sistema');
+    grupo.addEventListener('click', (e) => {
+      const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-tema-valor]');
+      if (boton?.dataset.temaValor) aplicar(boton.dataset.temaValor);
+    });
+  }
+</script>
