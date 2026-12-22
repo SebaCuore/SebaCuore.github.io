@@ -44,7 +44,7 @@ const temas = [
     </nav>
 
     <div class="flex items-center gap-3">
-      <div role="group" aria-label={t.tema.grupo} class="selector-tema" hidden>
+      <div role="group" aria-label={t.tema.grupo} class="selector-tema">
         {
           temas.map((tema) => (
             <button type="button" data-tema-valor={tema.valor} aria-pressed="false">
@@ -82,7 +82,6 @@ const temas = [
   }
 
   if (grupo) {
-    grupo.hidden = false; // sin JavaScript el selector no se muestra
     marcar(raiz.dataset.tema ?? 'sistema');
     grupo.addEventListener('click', (e) => {
       const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-tema-valor]');

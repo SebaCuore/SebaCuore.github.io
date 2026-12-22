@@ -20,5 +20,12 @@ export default defineConfig({
       },
     }),
   ],
+  // Código con tema claro y oscuro: global.css elige según el tema del sitio
+  markdown: {
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
+    },
+  },
   vite: { plugins: [tailwindcss()] },
 });

@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Idioma } from '../lib/trabajos';
 import { ui } from '../i18n/ui';
+import fuenteLatin from '@fontsource-variable/recursive/files/recursive-latin-full-normal.woff2?url';
 
 interface Props {
   titulo: string;
@@ -11,9 +12,23 @@ interface Props {
   idioma?: Idioma;
   /** URL de esta misma página en el otro idioma. */
   alternativa?: string;
+  /** Imagen para compartir (ruta o URL). Si no hay, va la general de 1200 × 630. */
+  imagen?: string;
+  imagenAlt?: string;
+  /** 'article' para la página de un trabajo. */
+  tipoOg?: 'website' | 'article';
 }
 
-const { titulo, descripcion, idioma = 'es', alternativa } = Astro.props;
+const {
+  titulo,
+  descripcion,
+  idioma = 'es',
+  alternativa,
+  imagen = '/og.png',
+  imagenAlt = 'Sebastián Castillo, junto a un diagrama de nodos con sus trabajos: entorno, agente, render, kafka y api.',
+  tipoOg = 'website',
+} = Astro.props;
+const imagenAbsoluta = new URL(imagen, Astro.site);
 const t = ui[idioma];
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const otro = t.otroIdioma.lang;
@@ -31,8 +46,25 @@ const urlOtro = alternativa ?? (otro === 'es' ? '/' : '/en/');
     <link rel="alternate" hreflang={idioma} href={canonica} />
     <link rel="alternate" hreflang={otro} href={new URL(urlOtro, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Aplica el tema guardado antes de pintar, para que no parpadee -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={tipoOg} />
+    <meta property="og:site_name" content="Sebastián Castillo" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_AR' : 'en_US'} />
+    <meta property="og:image" content={imagenAbsoluta} />
+    <meta property="og:image:alt" content={imagenAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenAbsoluta} />
+    <!-- Antes de pintar: marca que hay JavaScript y aplica el tema guardado, para que nada salte ni parpadee -->
+    <link rel="preload" href={fuenteLatin} as="font" type="font/woff2" crossorigin />
     <script is:inline>
+      document.documentElement.classList.add('js');
       try {
         const tema = localStorage.getItem('tema');
         if (tema === 'claro' || tema === 'oscuro') document.documentElement.dataset.tema = tema;

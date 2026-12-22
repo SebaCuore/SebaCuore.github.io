@@ -9,7 +9,7 @@ tecnologias: [Python, Intelligent agents, Multi-agent systems, Concurrent progra
 destacado: true
 orden: 10
 borrador: false
-portada: ../imagenes/praise-tablero.svg
+portada: ../imagenes/praise-tablero.png
 portadaAlt: "Illustration of a ColorAgent game: a grid with the territory of three agents in yellow, pink and teal, the trail each one leaves outside its zone, and each agent's current position."
 links: []
 ---

@@ -85,7 +85,11 @@
 
   a {
     color: var(--enlace);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
   }
+
 
   :focus-visible {
     outline: 3px solid var(--enlace);
@@ -391,6 +395,7 @@
   }
   .portada-detalle {
     width: 100%;
+    max-width: 880px;
     height: auto;
     border: 2.5px solid var(--sobre-color);
     border-radius: var(--radius-tarjeta);
@@ -550,4 +555,46 @@
     transform: none;
     border-color: var(--enlace);
   }
+}
+
+/* Sobre los bloques de color, el anillo de foco va en berenjena para que se vea */
+.tarjeta :focus-visible,
+.caja-contacto :focus-visible,
+.encabezado-detalle :focus-visible {
+  outline-color: var(--sobre-color);
+}
+
+/* Código: colores de Shiki según el tema del sitio (claro por defecto) */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+}
+.prosa pre.astro-code {
+  background-color: var(--superficie);
+}
+:root[data-tema="oscuro"] .astro-code,
+:root[data-tema="oscuro"] .astro-code span {
+  color: var(--shiki-dark);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .astro-code,
+  :root:not([data-tema="claro"]) .astro-code span {
+    color: var(--shiki-dark);
+  }
+}
+
+/* El gris de los comentarios de github-dark no llega a AA sobre el fondo oscuro */
+:root[data-tema="oscuro"] .astro-code span[style*="--shiki-dark:#6A737D"] {
+  color: #a8b0bc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .astro-code span[style*="--shiki-dark:#6A737D"] {
+    color: #a8b0bc;
+  }
+}
+
+/* Sin JavaScript no se muestran los controles que lo necesitan (fuera de capas, para ganarle a .filtro) */
+html:not(.js) .selector-tema,
+html:not(.js) .filtro {
+  display: none;
 }

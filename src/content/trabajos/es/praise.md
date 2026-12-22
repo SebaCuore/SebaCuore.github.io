@@ -9,7 +9,7 @@ tecnologias: [Python, Agentes inteligentes, Sistemas multiagente, Programación 
 destacado: true
 orden: 10
 borrador: false
-portada: ../imagenes/praise-tablero.svg
+portada: ../imagenes/praise-tablero.png
 portadaAlt: "Ilustración de una partida de ColorAgent: una grilla con el territorio de tres agentes en amarillo, rosa y turquesa, el rastro que deja cada uno fuera de su zona y la posición actual de cada agente."
 links: []
 ---

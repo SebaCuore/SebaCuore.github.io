@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import DetalleTrabajo from '../../../components/DetalleTrabajo.astro';
 import { obtenerTrabajos, type Trabajo } from '../../../lib/trabajos';
 import { perfil } from '../../../data/perfil';
+import { getImage } from 'astro:assets';
 
 export async function getStaticPaths() {
   const trabajos = await obtenerTrabajos('en');
@@ -19,6 +20,11 @@ interface Props {
 }
 
 const { trabajo, alternativa } = Astro.props;
+// Las redes no muestran SVG: una portada SVG usa la imagen general
+const portada =
+  trabajo.data.portada && trabajo.data.portada.format !== 'svg'
+  ? (await getImage({ src: trabajo.data.portada, format: 'png', width: 1200 })).src
+  : undefined;
 ---
 
 <Base
@@ -26,6 +32,9 @@ const { trabajo, alternativa } = Astro.props;
   descripcion={trabajo.data.resumen}
   idioma="en"
   alternativa={alternativa}
+  imagen={portada}
+  imagenAlt={trabajo.data.portadaAlt}
+  tipoOg="article"
 >
   <DetalleTrabajo trabajo={trabajo} />
 </Base>

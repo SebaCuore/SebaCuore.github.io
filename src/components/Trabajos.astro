@@ -27,7 +27,6 @@ const filtros = [
       class="filtro"
       data-anuncio-uno={t.filtro.uno}
       data-anuncio-varios={t.filtro.varios}
-      hidden
     >
       {
         filtros.map((f) => (
@@ -57,7 +56,6 @@ const filtros = [
   const items = document.querySelectorAll<HTMLElement>('.grilla-trabajos > li');
 
   if (filtro) {
-    filtro.hidden = false;
     filtro.addEventListener('click', (e) => {
       const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filtro]');
       if (!boton) return;
