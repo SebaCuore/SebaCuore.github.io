@@ -361,6 +361,180 @@
   }
 }
 
+@layer components {
+  /* Página de detalle */
+  .encabezado-detalle {
+    color: var(--sobre-color);
+  }
+  .encabezado-detalle > .contenedor {
+    background: inherit;
+  }
+  .encabezado-investigacion {
+    background: var(--investigacion);
+    --color-tipo: var(--investigacion);
+  }
+  .encabezado-proyecto {
+    background: var(--proyecto);
+    --color-tipo: var(--proyecto);
+  }
+  .onda {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin-top: -1px; /* evita una línea de un píxel entre el bloque y la onda */
+    fill: var(--color-tipo);
+    background: var(--fondo);
+  }
+  .titulo-detalle {
+    font-size: clamp(2.2rem, 6vw, var(--text-4xl));
+    max-width: 22ch;
+  }
+  .portada-detalle {
+    width: 100%;
+    height: auto;
+    border: 2.5px solid var(--sobre-color);
+    border-radius: var(--radius-tarjeta);
+  }
+
+  .ficha {
+    align-self: start;
+    background: var(--superficie);
+    border: 2.5px solid var(--texto);
+    border-radius: var(--radius-tarjeta);
+    padding: 1.25rem 1.5rem;
+  }
+  @media (min-width: 64rem) {
+    .ficha {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+  .ficha dt {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--texto-suave);
+  }
+  .ficha dt:not(:first-child) {
+    margin-top: 1rem;
+  }
+  .ficha .etiqueta-tec {
+    color: var(--sobre-color);
+  }
+
+  /* Cuerpo en Markdown */
+  .prosa {
+    max-width: 65ch;
+  }
+  .prosa > * + * {
+    margin-top: 1.1em;
+  }
+  .prosa h2 {
+    font-size: var(--text-2xl);
+    margin-top: 2.2em;
+  }
+  .prosa h3 {
+    font-size: var(--text-xl);
+    margin-top: 1.8em;
+  }
+  .prosa > :first-child {
+    margin-top: 0;
+  }
+  .prosa h2 + *,
+  .prosa h3 + * {
+    margin-top: 0.6em;
+  }
+  .prosa ul,
+  .prosa ol {
+    padding-left: 1.4em;
+  }
+  .prosa ul {
+    list-style: none;
+  }
+  .prosa ul > li {
+    position: relative;
+  }
+  .prosa ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.1em;
+    top: 0.62em;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 999px;
+    background: var(--turquesa);
+    border: 1.5px solid var(--sobre-color);
+  }
+  .prosa ol {
+    list-style: decimal;
+  }
+  .prosa li + li {
+    margin-top: 0.4em;
+  }
+  .prosa strong {
+    font-weight: 700;
+  }
+  .prosa a {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .prosa :not(pre) > code {
+    background: var(--superficie);
+    border: 1.5px solid var(--texto-suave);
+    border-radius: 6px;
+    padding: 0.05em 0.35em;
+    font-size: 0.9em;
+  }
+  .prosa pre {
+    border: 2.5px solid var(--texto);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    font-size: var(--text-sm);
+  }
+  .prosa blockquote {
+    border-left: 4px solid var(--turquesa);
+    padding-left: 1rem;
+    color: var(--texto-suave);
+  }
+  .prosa table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  .prosa th,
+  .prosa td {
+    border-bottom: 1.5px solid var(--texto-suave);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    text-align: left;
+  }
+  .prosa th {
+    border-bottom: 2.5px solid var(--texto);
+  }
+  .prosa img {
+    border: 2.5px solid var(--texto);
+    border-radius: 14px;
+    height: auto;
+  }
+
+  /* 404 */
+  .nodo-suelto {
+    width: 220px;
+    color: var(--texto);
+  }
+  .nodo-suelto rect {
+    fill: var(--proyecto);
+    stroke: var(--sobre-color);
+    stroke-width: 2.5;
+  }
+  .nodo-suelto text {
+    fill: var(--sobre-color);
+    font-family: var(--font-mono);
+    font-variation-settings: "CASL" 0, "MONO" 1;
+    font-size: 22px;
+    font-weight: 700;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tarjeta {
     transition: none;

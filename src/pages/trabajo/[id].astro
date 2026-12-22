@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import DetalleTrabajo from '../../components/DetalleTrabajo.astro';
+import { obtenerTrabajos, type Trabajo } from '../../lib/trabajos';
+import { perfil } from '../../data/perfil';
+
+export async function getStaticPaths() {
+  const trabajos = await obtenerTrabajos('es');
+  const enIngles = new Set((await obtenerTrabajos('en')).map((t) => t.slug));
+  return trabajos.map((trabajo) => ({
+    params: { id: trabajo.slug },
+    props: { trabajo, alternativa: enIngles.has(trabajo.slug) ? `/en/trabajo/${trabajo.slug}/` : '/en/' },
+  }));
+}
+
+interface Props {
+  trabajo: Trabajo;
+  alternativa: string;
+}
+
+const { trabajo, alternativa } = Astro.props;
+---
+
+<Base
+  titulo={`${trabajo.data.titulo} | ${perfil.nombre}`}
+  descripcion={trabajo.data.resumen}
+  idioma="es"
+  alternativa={alternativa}
+>
+  <DetalleTrabajo trabajo={trabajo} />
+</Base>
